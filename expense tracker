@@ -1,0 +1,105 @@
+import csv
+import os
+
+FILE_NAME = "expenses.csv"
+
+
+def add_expense():
+    date = input("Enter date (DD-MM-YYYY): ")
+    category = input("Enter category (Food, Travel, Shopping): ")
+    amount = input("Enter amount: ")
+
+    with open(FILE_NAME, "a", newline="") as file:
+        writer = csv.writer(file)
+
+        if file.tell() == 0:
+            writer.writerow(["Date", "Category", "Amount"])
+
+        writer.writerow([date, category, amount])
+
+    print("Expense added successfully!\n")
+
+
+def view_expenses():
+    if not os.path.exists(FILE_NAME):
+        print("No expenses found.\n")
+        return
+
+    with open(FILE_NAME, "r") as file:
+        reader = csv.reader(file)
+        next(reader)
+
+        print("\n--- Expense Records ---")
+
+        for row in reader:
+            print(f"Date: {row[0]}, Category: {row[1]}, Amount: ₹{row[2]}")
+
+    print()
+
+
+def total_expense():
+    total = 0
+
+    if not os.path.exists(FILE_NAME):
+        print("No expenses found.\n")
+        return
+
+    with open(FILE_NAME, "r") as file:
+        reader = csv.reader(file)
+        next(reader)
+
+        for row in reader:
+            total += float(row[2])
+
+    print(f"\nTotal Expense: ₹{total}\n")
+
+
+def category_filter():
+    category_name = input("Enter category name: ")
+
+    found = False
+
+    if os.path.exists(FILE_NAME):
+        with open(FILE_NAME, "r") as file:
+            reader = csv.reader(file)
+            next(reader)
+
+            print(f"\n--- Expenses for {category_name} ---")
+
+            for row in reader:
+                if row[1].lower() == category_name.lower():
+                    print(f"Date: {row[0]}, Amount: ₹{row[2]}")
+                    found = True
+
+    if not found:
+        print("No matching category found.\n")
+
+
+while True:
+    print("===== Expense Tracker =====")
+    print("1. Add Expense")
+    print("2. View Expenses")
+    print("3. Total Expense")
+    print("4. Filter by Category")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_expense()
+
+    elif choice == "2":
+        view_expenses()
+
+    elif choice == "3":
+        total_expense()
+
+    elif choice == "4":
+        category_filter()
+
+    elif choice == "5":
+        print("Exiting...")
+        break
+
+    else:
+        print("Invalid choice!\n")
