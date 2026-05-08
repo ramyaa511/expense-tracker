@@ -1,0 +1,18 @@
+# Expense Tracker
+
+Simple Python project to track daily expenses.
+
+## Features
+- Add Expenses
+- View Expenses
+- Total Spending
+- Category Filter
+
+## Technologies Used
+- Python
+- CSV File Handling
+
+## Run Project
+
+```bash
+python main.py
